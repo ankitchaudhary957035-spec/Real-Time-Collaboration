@@ -517,9 +517,9 @@ export default function DocumentPage() {
                 ) : history.length === 0 ? (
                   <p className="text-slate-500 text-xs py-4 text-center">No version checkpoints saved yet.</p>
                 ) : (
-                  history.map(ver => (
+                  history.map((ver, index) => (
                     <div 
-                      key={ver._id}
+                      key={ver._id || ver.version || index}
                       className="p-3 rounded-xl bg-slate-950/40 border border-slate-850 hover:border-slate-700 transition text-left flex flex-col justify-between"
                     >
                       <div className="flex justify-between items-start">
@@ -692,8 +692,8 @@ export default function DocumentPage() {
                 {docDetails.collaborators.length === 0 ? (
                   <p className="text-[10px] text-slate-500 italic py-2">No other collaborators added yet.</p>
                 ) : (
-                  docDetails.collaborators.map(collab => (
-                    <div key={collab._id} className="flex justify-between items-center p-2 rounded-lg bg-slate-950/30">
+                  docDetails.collaborators.map((collab, index) => (
+                    <div key={collab._id || (collab.user && (collab.user._id || collab.user)) || index} className="flex justify-between items-center p-2 rounded-lg bg-slate-950/30">
                       <div className="flex items-center gap-2">
                         <img src={collab.user.avatarUrl} className="w-5 h-5 rounded-full" />
                         <div className="leading-tight">
