@@ -17,11 +17,11 @@ export default function Home() {
       <header className="w-full max-w-7xl mx-auto px-6 py-6 flex items-center justify-between z-10 border-b border-slate-900">
         <div className="flex items-center gap-2">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-            <span className="font-bold text-slate-950 text-xl tracking-tight">RN</span>
+            <span className="font-bold text-slate-950 text-xl tracking-tight">RC</span>
           </div>
           <div>
-            <span className="font-bold text-xl text-white tracking-tight">READY<span className="text-emerald-400">NEST</span></span>
-            <span className="text-xs block text-slate-500 tracking-widest uppercase">Collab</span>
+            <span className="font-bold text-xl text-white tracking-tight">REAL-TIME <span className="text-emerald-400">COLLAB</span></span>
+            <span className="text-xs block text-slate-500 tracking-widest uppercase">Studio</span>
           </div>
         </div>
         
@@ -147,7 +147,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="w-full py-8 text-center text-xs text-slate-600 z-10 border-t border-slate-900 mt-auto">
-        &copy; {new Date().getFullYear()} ReadyNest Collab. Engineered with React 19, Socket.io, and MongoDB.
+        &copy; {new Date().getFullYear()} Real-Time Collaboration. Engineered with Next.js, WebSockets, and MongoDB.
       </footer>
     </div>
   );

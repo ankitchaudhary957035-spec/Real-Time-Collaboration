@@ -146,11 +146,11 @@ export default function Dashboard() {
           {/* Logo */}
           <div className="flex items-center gap-2">
             <div className="w-9 h-9 rounded-lg bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shadow-md">
-              <span className="font-bold text-slate-950 text-lg">RN</span>
+              <span className="font-bold text-slate-950 text-lg">RC</span>
             </div>
             <div>
-              <span className="font-bold text-lg text-white tracking-tight">READY<span className="text-emerald-400">NEST</span></span>
-              <span className="text-[10px] block text-slate-500 tracking-wider uppercase font-medium leading-none">Collab</span>
+              <span className="font-bold text-lg text-white tracking-tight">REAL-TIME <span className="text-emerald-400">COLLAB</span></span>
+              <span className="text-[10px] block text-slate-500 tracking-wider uppercase font-medium leading-none">Studio</span>
             </div>
           </div>
 

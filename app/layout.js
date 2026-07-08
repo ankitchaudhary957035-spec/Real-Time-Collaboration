@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "ReadyNest Collab | Real-Time Collaboration Hub",
+  title: "Real-Time Collaboration | Document Studio",
   description: "Collaborate on documents in real-time with live cursor tracking, conflict-free syncing, and advanced version control. Built with Next.js, WebSockets, and MongoDB.",
 };
 
