@@ -64,11 +64,11 @@ export default function Register() {
         {/* Logo */}
         <div className="flex items-center gap-2 justify-center mb-8">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-            <span className="font-bold text-slate-950 text-xl">RN</span>
+            <span className="font-bold text-slate-950 text-xl">RC</span>
           </div>
           <div>
-            <span className="font-bold text-xl text-white">READY<span className="text-emerald-400">NEST</span></span>
-            <span className="text-xs block text-slate-500 tracking-widest uppercase">Collab</span>
+            <span className="font-bold text-xl text-white">REAL-TIME <span className="text-emerald-400">COLLAB</span></span>
+            <span className="text-xs block text-slate-500 tracking-widest uppercase">Studio</span>
           </div>
         </div>
 
