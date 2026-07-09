@@ -26,7 +26,17 @@ export async function POST(request) {
 
     // Create JWT Token
     const jwtSecret = process.env.JWT_SECRET || 'readynest_collab_super_secret_key_123!';
-    const token = jwt.sign({ id: user._id }, jwtSecret, { expiresIn: '7d' });
+    const token = jwt.sign(
+      { 
+        id: user._id, 
+        name: user.name, 
+        email: user.email, 
+        color: user.color, 
+        avatarUrl: user.avatarUrl 
+      }, 
+      jwtSecret, 
+      { expiresIn: '7d' }
+    );
 
     return Response.json({
       token,

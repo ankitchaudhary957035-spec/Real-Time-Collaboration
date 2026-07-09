@@ -1,7 +1,7 @@
 import dbConnect from '@/lib/db';
 import Document from '@/models/Document';
 import User from '@/models/User';
-import { verifyUser } from '@/lib/auth';
+import { verifyUser, verifyUserFull } from '@/lib/auth';
 
 const getDocumentAccessRole = (document, userId) => {
   if (!document || !userId) return null;
@@ -60,18 +60,23 @@ export async function GET(request) {
 export async function POST(request) {
   try {
     await dbConnect();
-    const userId = verifyUser(request);
+    const decoded = verifyUserFull(request);
 
-    if (!userId) {
+    if (!decoded) {
       return Response.json({ message: 'Unauthorized' }, { status: 401 });
     }
 
+    const userId = decoded.id;
     const { title, content } = await request.json();
 
-    const creator = await User.findById(userId);
-    if (!creator) {
-      return Response.json({ message: 'User not found' }, { status: 404 });
-    }
+    // Safe fallback name for version history in serverless contexts
+    let creatorName = decoded.name || 'Collaborator';
+    try {
+      const creator = await User.findById(userId);
+      if (creator) {
+        creatorName = creator.name;
+      }
+    } catch (e) {}
 
     const newDoc = new Document({
       title: title || 'Untitled Document',
@@ -83,7 +88,7 @@ export async function POST(request) {
         content: content || '',
         title: title || 'Untitled Document',
         updatedBy: userId,
-        updatedByName: creator.name,
+        updatedByName: creatorName,
         updatedAt: new Date()
       }]
     });
